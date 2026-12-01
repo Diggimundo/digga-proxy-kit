@@ -1,0 +1,5 @@
+{
+ "port": 8799,
+ "confidence_threshold": 0.8,
+ "shadow_measured_enabled": true
+}

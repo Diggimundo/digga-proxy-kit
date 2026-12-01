@@ -1,0 +1,16 @@
+{
+  "name": "free-router",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenAI-compatible local gateway that ranks free models across pluggable providers",
+  "scripts": {
+    "start": "node server.mjs",
+    "models": "node list-models.mjs",
+    "check": "node --check providers.mjs && node --check proxy.mjs && node --check quota.mjs && node --check redact.mjs && node --check thought-signature.mjs && node --check server.mjs && node --check ui.mjs && node --check list-models.mjs && node --check test-smoke.mjs",
+    "test": "node test-smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,14 @@
+[Unit]
+Description=Decision Router for free-router (Clef first, Jev fallback)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/digga/shared/bin/decision-router.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

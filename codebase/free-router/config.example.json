@@ -1,0 +1,1074 @@
+{
+ "host": "127.0.0.1",
+ "port": 8787,
+ "attemptTimeoutMs": 180000,
+ "catalogRefreshMs": 900000,
+ "redactSecrets": true,
+ "socksFirstHosts": [
+  "generativelanguage.googleapis.com"
+ ],
+ "defaultProvider": "openrouter",
+ "ui": {
+  "enabled": true,
+  "envFile": ".env"
+ },
+ "providers": {
+  "inception": {
+   "baseUrl": "https://api.inceptionlabs.ai/v1",
+   "catalog": true,
+   "freeModels": [
+    "mercury-3",
+    "mercury-2"
+   ],
+   "keyEnv": "INCEPTIONLABS_API_KEY",
+   "pricing": false
+  },
+  "gemini": {
+   "catalog": true,
+   "pricing": false,
+   "probeFreeTier": true,
+   "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+   "modelsUrl": "https://generativelanguage.googleapis.com/v1beta/models",
+   "modelsKeyHeader": "x-goog-api-key",
+   "keyEnv": "GEMINI_API_KEY",
+   "freeModels": [
+    "gemini-3.8-flash",
+    "gemini-3.7-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemma-4-31b-it"
+   ]
+  },
+  "openrouter": {
+   "catalog": true,
+   "pricing": true,
+   "baseUrl": "https://openrouter.ai/api/v1",
+   "keyEnv": "OPENROUTER_API_KEY",
+   "headers": {
+    "HTTP-Referer": {
+     "env": "OPENROUTER_HTTP_REFERER",
+     "default": "${origin}"
+    },
+    "X-Title": {
+     "env": "OPENROUTER_APP_NAME",
+     "default": "Free Router"
+    }
+   },
+   "freeModels": [
+    "inclusionai/ling-3.0-flash-sante:free",
+    "dots-studio/dots-3-note-preview:free",
+    "liquid/lfm-2.5-2.6b:free",
+    "nvidia/nemotron-3.5-lightning:free",
+    "thinkingmachines/inkling-small:free",
+    "poolside/laguna-s-2.1:free",
+    "thinkingmachines/inkling:free",
+    "poolside/laguna-xs-2.1:free",
+    "cohere/north-mini-code:free",
+    "nvidia/nemotron-3.5-content-safety:free",
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "google/gemma-4-26b-a4b-it:free",
+    "google/gemma-4-31b-it:free",
+    "nvidia/nemotron-3-super-120b-a12b:free",
+    "apodex/apodex-1.1-mini:free",
+    "inclusionai/ling-3.1-flash"
+   ]
+  },
+  "zai": {
+   "baseUrl": "https://api.z.ai/api/paas/v4",
+   "keyEnv": "ZAI_API_KEY",
+   "freeModels": [
+    "glm-5.3-flash",
+    "glm-5.3-flashx",
+    "glm-4.7",
+    "glm-5"
+   ],
+   "_note": "2026-10-20: key live (<account email> account per TASK-525). GLM-4.5-Flash retired upstream; flash ids now glm-5.3-flash/flashx. No card."
+  },
+  "tokenrouter": {
+   "catalog": true,
+   "pricing": false,
+   "baseUrl": "https://api.tokenrouter.com/v1",
+   "keyEnv": "TOKENROUTER_API_KEY",
+   "freeModels": [
+    "z-ai/glm-5.3-free"
+   ]
+  },
+  "agentrouter": {
+   "catalog": true,
+   "pricing": false,
+   "baseUrl": "https://agentrouter.org/v1",
+   "keyEnv": "AGENTROUTER_API_KEY",
+   "freeModels": [
+    "deepseek-v4-flash",
+    "glm-5.3"
+   ],
+   "headers": {
+    "Originator": "codex_cli_rs",
+    "User-Agent": "codex_cli_rs/0.101.0 (Mac OS 26.0.1; arm64) Apple_Terminal/464",
+    "Version": "0.101.0"
+   }
+  },
+  "bai": {
+   "baseUrl": "https://api.b.ai/v1",
+   "keyEnv": "BAI_API_KEY",
+   "freeModels": [
+    "glm-5.3-flash",
+    "deepseek-v4-flash",
+    "qwen3.8-flash",
+    "hy3",
+    "mimo-v2.5"
+   ]
+  },
+  "groq": {
+   "baseUrl": "https://api.groq.com/openai/v1",
+   "keyEnv": "GROQ_API_KEY",
+   "catalog": false,
+   "freeModels": [
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+    "qwen/qwen3.8-27b",
+    "qwen/qwen3.6-27b",
+    "groq/compound",
+    "groq/compound-mini"
+   ]
+  },
+  "nvidia": {
+   "baseUrl": "https://integrate.api.nvidia.com/v1",
+   "keyEnv": "NVIDIA_API_KEY",
+   "catalog": false,
+   "freeModels": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "moonshotai/kimi-k3",
+    "z-ai/glm-5.3-flash",
+    "z-ai/glm-5.3",
+    "deepseek-ai/deepseek-v4.1-flash",
+    "minimaxai/minimax-m3.1-flash",
+    "mistralai/mistral-large-4-1t-a52b",
+    "stepfun-ai/step-5-preview",
+    "google/gemma-4-31b-it",
+    "nvidia/nemotron-3-ultra-550b-a55b",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "openai/gpt-oss-20b",
+    "meta/muse-glimmer-30b",
+    "nvidia/nemotron-3.5-bolt-e4b",
+    "poolside/laguna-xs-2.1",
+    "moonshotai/kimi-k3.1-pro"
+   ]
+  },
+  "cliproxyapi": {
+   "catalog": true,
+   "pricing": false,
+   "baseUrl": "http://127.0.0.1:8317/v1",
+   "keyEnv": "CLIPROXYAPI_KEY",
+   "freeModels": [
+    "gemini-3.8-flash-high",
+    "gemini-3.1-flash-lite",
+    "gemini-pro-agent"
+   ]
+  },
+  "freeai": {
+   "baseUrl": "https://api.free.ai/v1",
+   "keyEnv": "FREEAI_API_KEY",
+   "freeModels": [
+    "qwen7b",
+    "qwen3-8b",
+    "mistral",
+    "qwen-coder",
+    "qwen3-coder"
+   ]
+  },
+  "kilo": {
+   "baseUrl": "https://api.kilo.ai/api/gateway",
+   "keyEnv": "KILO_API_KEY",
+   "freeModels": [
+    "kilo-auto/free",
+    "dots-studio/dots-3-note-preview:free",
+    "apodex/apodex-1.1-mini:free",
+    "poolside/laguna-s-2.1:free",
+    "cohere/north-mini-code:free",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "nvidia/nemotron-3.5-super-vl:free",
+    "reflection/beam-free"
+   ]
+  },
+  "llm7": {
+   "baseUrl": "https://api.llm7.io/v1",
+   "keyEnv": "LLM7_API_KEY",
+   "catalog": true,
+   "pricing": false,
+   "freeModels": [
+    "DeepSeek-V4-Flash-0731",
+    "GLM-5.3-Flash",
+    "codestral-latest",
+    "gpt-oss:20b",
+    "minimax-m2.7",
+    "mistral-Nemo-Instruct-2407",
+    "nemotron-3-nano:30b"
+   ],
+   "_note": "2026-10-19: account <account email>, Free tier: 100K tokens/day, 250 req/hour, 60 req/min. Auth = API key. Key expires 2026-11-18 — reissue via Digga self-registration if needed. Registration via Digga browser task; no password (email-code login), no card."
+  },
+  "mistral": {
+   "baseUrl": "https://api.mistral.ai/v1",
+   "keyEnv": "MISTRAL_API_KEY",
+   "catalog": false,
+   "freeModels": [
+    "codestral-latest",
+    "codestral-2508",
+    "ministral-14b-latest",
+    "ministral-8b-latest",
+    "ministral-3b-latest"
+   ]
+  },
+  "alibabacloud": {
+   "baseUrl": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+   "keyEnv": "DASHSCOPE_API_KEY",
+   "catalog": false,
+   "freeModels": [
+    "qwen-plus-character",
+    "qwen-flash-character"
+   ]
+  },
+  "requesty": {
+   "baseUrl": "https://router.requesty.ai/v1",
+   "keyEnv": "REQUESTY_API_KEY",
+   "catalog": false,
+   "freeModels": [
+    "nvidia/nemotron-3-ultra-550b-a55b",
+    "google/gemma-4-31b-it",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ]
+  },
+  "decision-router": {
+   "baseUrl": "http://127.0.0.1:8799/v1",
+   "keyEnv": "DECISION_ROUTER_KEY",
+   "freeModels": [
+    "auto"
+   ]
+  },
+  "anyapi": {
+   "baseUrl": "https://api.anyapi.ai/v1",
+   "keyEnv": "ANYAPI_API_KEY",
+   "freeModels": [
+    "google/gemini-2.5-flash-lite",
+    "dots-studio/dots-3-note-preview:free",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "nvidia/nemotron-3-ultra-550b-a55b:free"
+   ]
+  },
+  "gemini-web2api": {
+   "catalog": false,
+   "pricing": false,
+   "baseUrl": "http://127.0.0.1:8788/v1",
+   "keyEnv": "GEMINI_WEB2API_KEY",
+   "freeModels": [
+    "gemini-4-hydrogen",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  "codecraftapi": {
+   "baseUrl": "https://codecraftapi.com/v1",
+   "keyEnv": "CODECRAFTAPI_API_KEY",
+   "freeModels": [
+    "claude-opus-4.8",
+    "gemini-3.7-flash",
+    "qwen3.7-max",
+    "gemma-2-2b",
+    "gpt-5.6-sol",
+    "claude-mythos-preview",
+    "gpt-5.6-terra",
+    "claude-sonnet-5",
+    "seed-2.1-pro",
+    "gpt-5.6-luna",
+    "claude-opus-4.7",
+    "claude-fable-5",
+    "grok-4.6",
+    "qwen3.8-27b",
+    "claude-opus-5.5",
+    "seed-2.1-turbo",
+    "claude-fable-5.1",
+    "kimi-k3",
+    "deepseek-v4-pro-0813",
+    "qwen3.8-max",
+    "gpt-5.5",
+    "grok-4.5",
+    "claude-opus-4.6",
+    "kimi-k2.6",
+    "muse-spark-1.1",
+    "claude-opus-5",
+    "deepseek-v4-flash-0731",
+    "gemini-3.6-flash",
+    "glm-5.3",
+    "glm-5.2",
+    "gpt-5.5-pro",
+    "gemini-3.1-pro",
+    "deepseek-v4-pro-max"
+   ]
+  },
+  "tokenharbor": {
+   "baseUrl": "https://tokenharbor.ai/v1",
+   "keyEnv": "TOKENHARBOR_API_KEY",
+   "freeModels": [
+    "deepseek-v4.1-flash:free",
+    "deepseek-v4-flash:free",
+    "mimo-v2.6-flash:free",
+    "mimo-v2.5:free"
+   ],
+   "_note": "2026-10-18: account <account email> via Google OAuth, key live (models 200). Free :free models allowance exhausted until 2026-10-23 20:33 UTC (verified live) - seats banned, daily audit will revive."
+  },
+  "bazaarlink": {
+   "baseUrl": "https://api.bazaarlink.ai/v1",
+   "keyEnv": "BAZAARLINK_API_KEY",
+   "freeModels": [
+    "qwen/qwen3.7-flash:free",
+    "auto:free",
+    "deepseek/deepseek-v4-flash-0731free:free"
+   ],
+   "_note": "2026-10-18: key valid (models 200). Free models share limited site-wide capacity, currently full - transient (verified live). Health ladder retries; do not demote on capacity errors alone."
+  },
+  "hetzner": {
+   "baseUrl": "https://inference.hetzner.com/api/v1",
+   "keyEnv": "HETZNER_API_KEY",
+   "catalog": true,
+   "pricing": false,
+   "freeModels": [
+    "Qwen/Qwen3.6-35B-A3B-FP8"
+   ],
+   "defaultParams": {
+    "enable_thinking": false
+   }
+  },
+  "cloudflare": {
+   "baseUrl": "https://api.cloudflare.com/client/v4/accounts/<CLOUDFLARE_ACCOUNT_ID>/ai/v1",
+   "keyEnv": "CLOUDFLARE_WORKERS_AI_TOKEN",
+   "catalog": true,
+   "pricing": false,
+   "freeModels": [
+    "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "@cf/mistral/mistral-7b-instruct-v0.1",
+    "@cf/openai/gpt-oss-120b",
+    "@cf/qwen/qwen3.8-27b",
+    "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "@cf/zai-org/glm-5.3",
+    "@cf/google/gemma-4-26b-a4b-it"
+   ]
+  },
+  "ollama": {
+   "baseUrl": "https://ollama.com/v1",
+   "keyEnv": "OLLAMA_API_KEY",
+   "catalog": true,
+   "pricing": false,
+   "freeModels": [
+    "beam",
+    "gemma4:31b",
+    "gpt-oss:120b",
+    "gpt-oss:20b",
+    "nemotron-3-nano:30b",
+    "nemotron-3-super",
+    "nemotron-3-ultra"
+   ]
+  },
+  "nous": {
+   "baseUrl": "https://inference-api.nousresearch.com/v1",
+   "keyEnv": "NOUS_API_KEY",
+   "catalog": true,
+   "pricing": false,
+   "freeModels": [
+    "meituan/longcat-2.0",
+    "meituan/longcat-2.5-preview",
+    "poolside/laguna-s-2.1",
+    "poolside/laguna-xs-2.1",
+    "reflection/beam-1.0-501b-a23b",
+    "stepfun/step-3.7-flash",
+    "stepfun/step-5-preview",
+    "upstage/solar-mini4",
+    "meituan/longcat-2.5-preview:free",
+    "ornith/ornith-1.5-122b:free",
+    "poolside/laguna-s-2.1:free",
+    "reflection/beam-1.0-501b-a23b:free"
+   ]
+  },
+  "zenmux": {
+   "baseUrl": "https://zenmux.ai/api/v1",
+   "keyEnv": "ZENMUX_API_KEY",
+   "catalog": true,
+   "pricing": false,
+   "freeModels": [
+    "atria-asi/atria-dawn",
+    "atria-asi/atria-dawn-preview",
+    "sapiens-ai/agnes-2.5-flash",
+    "z-ai/glm-4.7-flash-free",
+    "z-ai/glm-4.6v-flash-free"
+   ],
+   "_note": "2026-10-18: free seats are heavy reasoners; the 60-token seat-probe gets empty content (finish_reason=length) but all 5 serve fine with normal token budgets (verified live via direct API). Do not demote/archive on probe 0/2 alone; treat as probe artifact."
+  },
+  "novai": {
+   "baseUrl": "https://aiapi-pro.com/v1",
+   "keyEnv": "NOVAI_API_KEY",
+   "catalog": true,
+   "pricing": false,
+   "freeModels": [
+    "glm-4.7-flash",
+    "glm-4.6v-flash",
+    "glm-4.1v-thinking-flash"
+   ],
+   "_note": "2026-10-18: account <account email>, $2.00 welcome credit (14-day expiry). Free-forever chat models; image/video models (cogview-3-flash, cogvideox-flash) use other endpoints, not wired. Daily quota: 10 free text/image calls, 5 video (resets midnight UTC+8); 30 req/min. Seats are reasoning-heavy like zenmux: 60-token seat-probe may return empty content; verified live working with normal budgets. Do not demote/archive on probe 0/2 alone."
+  },
+  "agnes": {
+   "baseUrl": "https://apihub.agnes-ai.com/v1",
+   "keyEnv": "AGNES_API_KEY",
+   "catalog": true,
+   "pricing": false,
+   "freeModels": [
+    "agnes-2.5-flash",
+    "agnes-3.0-flash"
+   ],
+   "_note": "2026-10-18: account <account email> via Google OAuth, free tier, no card. Free is promotional 0/M (agnes-2.5-flash, agnes-3.0-flash); image/video models also free but use other endpoints, not wired. Limits: text 10 RPM; subscription quotas do not apply to free tier."
+  },
+  "unorouter": {
+   "baseUrl": "https://api.unorouter.com/v1",
+   "keyEnv": "UNOROUTER_API_KEY",
+   "freeModels": [
+    "qwen3.8-27b:free",
+    "glm-5.3:free"
+   ],
+   "catalog": true,
+   "pricing": false,
+   "_note": "2026-10-18: account <account email> via Google OAuth, no card. 118 free :free models. Free tier ~1 req/min per model. deepseek-v4-flash:free exists but upstream busy at wiring time - not added."
+  },
+  "iteracompute": {
+   "baseUrl": "https://api.iteracompute.com/v1",
+   "keyEnv": "ITERACOMPUTE_API_KEY",
+   "catalog": true,
+   "pricing": false,
+   "freeModels": [
+    "qwen/qwen3.8-27b"
+   ],
+   "_note": "2026-10-19: account <account email>, free tier 30M tokens/month, 128K context, 160K TPM, Qwen3.8-27B $0 input/output. Registration via Digga browser task; key minted 19 Oct 2026. No recharge, no card."
+  },
+  "river": {
+   "baseUrl": "https://api.river.ai/v1",
+   "catalog": true,
+   "freeModels": [
+    "deepseek-ai/DeepSeek-V4.1-Flash",
+    "zai-org/GLM-5.3-Flash"
+   ],
+   "keyEnv": "RIVER_API_KEY",
+   "pricing": false
+  },
+  "sambanova": {
+   "baseUrl": "https://api.sambanova.ai/v1",
+   "keyEnv": "SAMBANOVA_API_KEY",
+   "catalog": true,
+   "pricing": false,
+   "freeModels": [
+    "DeepSeek-V3.1",
+    "DeepSeek-V3.2",
+    "gpt-oss-120b",
+    "Meta-Llama-3.3-70B-Instruct",
+    "gemma-4-31B-it",
+    "MiniMax-M3"
+   ],
+   "_note": "2026-10-19: account <account email>, free tier (no card): 20 req/min, 20 req/day, 200K tokens/day per model. API key free-router, 3-month expiry -> renew 2027-01-19. Registration via Digga browser task."
+  },
+  "pollinations": {
+   "baseUrl": "https://text.pollinations.ai/openai",
+   "keyEnv": "POLLINATIONS_API_KEY",
+   "catalog": true,
+   "pricing": false,
+   "freeModels": [
+    "openai-fast"
+   ],
+   "_note": "2026-10-20: anonymous, no signup, no key, ~1 req/15s anon. Verified live via curl (empty Bearer tolerated). keyEnv points at absent env var -> anonymous."
+  },
+  "aionlabs": {
+   "baseUrl": "https://api.aionlabs.ai/v1",
+   "catalog": true,
+   "freeModels": [
+    "aion-labs/aion-3.5-mini",
+    "aion-labs/aion-rp-llama-3.1-8b"
+   ],
+   "keyEnv": "AIONLABS_API_KEY",
+   "pricing": false
+  },
+  "anyrouter": {
+   "baseUrl": "https://anyrouter.dev/api/v1",
+   "catalog": true,
+   "freeModels": [
+    "anyrouter/free"
+   ],
+   "keyEnv": "ANYROUTER_API_KEY",
+   "pricing": false
+  },
+  "munito": {
+   "baseUrl": "https://api.eu.munito.ai/inference/v1",
+   "catalog": true,
+   "pricing": false,
+   "keyEnv": "MUNITO_API_KEY",
+   "freeModels": [
+    "deepseek-ai/deepseek-v4-flash",
+    "deepseek-ai/deepseek-v4.1-flash-1017",
+    "zai-org/glm-5.3-flash",
+    "qwen/qwen3.8-27b",
+    "aleph-alpha/kolibri-1",
+    "google/gemma-4-12b"
+   ],
+   "_note": "2026-10-29: account <account email>, free tier verified by phone, EU region. DeepSeek/GLM 2M tokens/day each, other chat models 4M/day, reset 00:00 UTC, free traffic is flex tier. No card, Credits $0."
+  },
+  "anonrouter": {
+   "baseUrl": "https://api.anonrouter.ai/v1",
+   "catalog": true,
+   "pricing": false,
+   "keyEnv": "ANONROUTER_API_KEY",
+   "freeModels": [
+    "anonrouter/free"
+   ]
+  },
+  "dahl": {
+   "baseUrl": "https://inference.dahl.global/v1",
+   "catalog": true,
+   "pricing": false,
+   "keyEnv": "DAHL_INFERENCE_API_KEY",
+   "freeModels": [
+    "MiniMaxAI/MiniMax-M2.7",
+    "deepseek-ai/DeepSeek-V4-Flash-0731"
+   ]
+  },
+  "cohere": {
+   "baseUrl": "https://api.cohere.com/compatibility/v1",
+   "keyEnv": "COHERE_API_KEY",
+   "catalog": false,
+   "pricing": false,
+   "freeModels": [
+    "command-a-03-2025",
+    "command-r-08-2024",
+    "command-r-plus-08-2024"
+   ],
+   "_note": "2026-11-03: TASK-753, account <account email>, trial key hunt-trial, 1000 calls/mo, not for production, no card, no phone. OpenAI-compatible via compatibility endpoint."
+  },
+  "omniroute": {
+   "baseUrl": "http://127.0.0.1:20128/v1",
+   "keyEnv": "OMNIROUTE_API_KEY",
+   "freeModels": [
+    "auto"
+   ]
+  },
+  "gemini-web2api-digimundo": {
+   "catalog": false,
+   "pricing": false,
+   "baseUrl": "http://127.0.0.1:8789/v1",
+   "keyEnv": "GEMINI_WEB2API_KEY",
+   "freeModels": [
+    "gemini-4-hydrogen",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  "speka": {
+   "baseUrl": "https://speka.me/v1",
+   "keyEnv": "SPEKA_API_KEY",
+   "catalog": true,
+   "pricing": false,
+   "freeModels": [
+    "deepseek-ai/deepseek-v4-flash",
+    "z-ai/glm-5.2",
+    "minimaxai/minimax-m3",
+    "openai/gpt-oss-120b",
+    "meta/llama-3.3-70b-instruct"
+   ],
+   "_note": "2026-11-22: registered via Google (account), key live and auth OK, BUT /v1/models returns EMPTY list and all catalog models report retired upstream - provider serves nothing right now. Free tier = one-time  credit, 2 rpm. Re-probe in nightly hunt."
+  },
+  "opentyphoon": {
+   "baseUrl": "https://api.opentyphoon.ai/v1",
+   "keyEnv": "OPENTYPHOON_API_KEY",
+   "catalog": true,
+   "pricing": false,
+   "freeModels": [
+    "typhoon-v2.5-30b-a3b-instruct",
+    "typhoon-v2.1-12b-instruct"
+   ],
+   "_note": "2026-11-22: registered via Google (account), free tier, key EXPIRES 2027-02-20 (90 days). Thai/English models - niche seat, not for general routes."
+  },
+  "plugsky": {
+   "baseUrl": "https://api.plugsky.com/v1",
+   "keyEnv": "PLUGSKY_API_KEY",
+   "catalog": true,
+   "pricing": false,
+   "freeModels": [
+    "plugsky-micro",
+    "plugsky-lite"
+   ],
+   "_note": "2026-11-22: registered (account). NEW-account free tier = 100 req/day, 50K tokens/day (500/day is legacy only). 30 rpm, max out 2K."
+  },
+  "pup-proxy": {
+   "baseUrl": "http://127.0.0.1:8790/v1",
+   "keyEnv": "PUP_PROXY_API_KEY",
+   "catalog": true,
+   "pricing": false,
+   "freeModels": [
+    "baron",
+    "capability/general",
+    "charlie",
+    "graphify",
+    "graphify/baron",
+    "graphify/capability/general",
+    "graphify/lory",
+    "graphify/shrike",
+    "grogu",
+    "kesha",
+    "lory",
+    "shift",
+    "shrike",
+    "valdo"
+   ],
+   "defaultParams": {
+    "wait_timeout": 120,
+    "timeout_seconds": 120
+   }
+  },
+  "inferbase": {
+   "baseUrl": "https://api.inferbase.ai/v1",
+   "keyEnv": "INFERBASE_API_KEY",
+   "catalog": true,
+   "pricing": false,
+   "freeModels": [
+    "deepseek-v4-1-flash-1017",
+    "deepseek-v4-flash",
+    "zai-glm-5-3-flash",
+    "minimax-m3-1-flash",
+    "openai-gpt-oss-120b",
+    "qwen3-6-35b-a3b"
+   ],
+   "_note": "2026-11-23: registered by Valdo on Dell 2026-11-22, email verified 2026-11-23. Free plan 5000 req/month, key limit 60 rpm, 167 models in catalog."
+  },
+  "zro": {
+   "baseUrl": "https://zro.moonmath.ai/v1",
+   "keyEnv": "ZRO_API_KEY",
+   "catalog": true,
+   "pricing": false,
+   "freeModels": [
+    "deepseek-v4.1-flash",
+    "zro/deepseek-v4.1-flash",
+    "deepseek-v4-flash-0731",
+    "zro/deepseek-v4-flash-0731"
+   ],
+   "_note": "Zro/MoonMath free plan: daily free usage on DeepSeek V4.1 Flash family only (amount unpublished, % bar). Reg 2026-11-23 TASK-793."
+  },
+  "aihubmix": {
+   "baseUrl": "https://aihubmix.com/v1",
+   "keyEnv": "AIHUBMIX_API_KEY",
+   "catalog": true,
+   "pricing": false,
+   "freeModels": [
+    "ling-3.2-flash-free",
+    "particle-1-free",
+    "lfm-3-1.7b-free",
+    "nemotron-3.5-super-vl-free",
+    "xiaomi-mimo-v2.6-pro-free",
+    "coding-glm-5.3-flash-free",
+    "coding-glm-5.3-free",
+    "xiaomi-mimo-v2.6-flash-free",
+    "agents-a1-free",
+    "intern-s2-free",
+    "dots-3-note-preview-free",
+    "lfm-2.5-2.6b-free",
+    "nemotron-3.5-lightning-free",
+    "coding-glm-5.2-free",
+    "coding-kimi-k3-free",
+    "nemotron-3-nano-omni-30b-a3b-reasoning-free",
+    "nemotron-3-ultra-550b-a55b-free",
+    "north-mini-code-free",
+    "gemma-4-31b-it-free",
+    "gemma-4-26b-a4b-it-free",
+    "coding-minimax-m3-free",
+    "coding-glm-5.1-free",
+    "coding-minimax-m2.7-free",
+    "coding-glm-5-free",
+    "coding-glm-5-turbo-free",
+    "coding-minimax-m2.5-free",
+    "coding-glm-5.4-free",
+    "ernie-5.5-flash-preview-free",
+    "flint-v1.0-free",
+    "glm-4.7-flash-free",
+    "coding-glm-4.7-free",
+    "k2.6-code-preview-free",
+    "qwen3.6-plus-preview-free",
+    "coding-minimax-m2.1-free",
+    "kimi-for-coding-free",
+    "coding-glm-4.6-free",
+    "coding-minimax-m2-free",
+    "mimo-v2-flash-free",
+    "meta-llama/llama-3.1-405b-instruct:free",
+    "meta-llama/llama-3.1-70b-instruct:free",
+    "meta-llama/llama-3.1-8b-instruct:free",
+    "meta-llama/llama-3.2-11b-vision-instruct:free",
+    "meta-llama/llama-3.2-3b-instruct:free",
+    "mistralai/mistral-7b-instruct:free"
+   ],
+   "_note": "AIHubMix: -free models callable at bash balance (verified 2026-11-23); possible per-model free-call quota (blog: 10 free calls each) - unverified. Key unlimited/never expires. TASK-832."
+  },
+  "vercel": {
+   "baseUrl": "https://ai-gateway.vercel.sh/v1",
+   "keyEnv": "VERCEL_API_KEY",
+   "catalog": true,
+   "pricing": false,
+   "freeModels": [
+    "nvidia/nemotron-3.5-lightning-free"
+   ],
+   "_note": "2026-11-23: card on file (card on file, owner order) activated the gateway; /mo AI Gateway credit, auto-reload OFF. Only ONE genuinely free model in the 517-model catalog (verified cost 0); reflection/beam-free is NOT in the account free tier (403). Paid models deliberately NOT in freeModels - they would burn credit then charge the card."
+  },
+  "packet": {
+   "baseUrl": "https://api.packet.ai/v1",
+   "keyEnv": "PACKET_API_KEY",
+   "catalog": true,
+   "pricing": false,
+   "freeModels": [
+    "nvidia-deepseek-v4-1-flash-nvfp4",
+    "minimaxai-minimax-m3-1-flash",
+    "qwen-qwen2-5-1-5b-instruct"
+   ],
+   "_note": "2026-11-23: phone verified with a personal mobile (one-time OK), key digga-free-router. Serverless FREE only until 2026-12-15 - recheck pricing after that date, models may go paid. TASK-883."
+  }
+ },
+ "discovery": {
+  "enabled": true,
+  "provider": "openrouter",
+  "intervalMs": 172800000,
+  "route": "free-best",
+  "stateFile": "discovered-free-models.json",
+  "exclude": {
+   "modelPatterns": [
+    "[-_]tts(?:$|[-_])",
+    "[-_]image(?:$|[-_])",
+    "(?:^|[:/])nano-banana",
+    "(?:^|[:/])lyria",
+    "[-_]transcribe(?:$|[-_])",
+    "robotics",
+    "computer-use",
+    "deep-research",
+    "(?:^|[:/])antigravity",
+    "[-_]latest$"
+   ],
+   "textPatterns": [
+    "\\b(finance|financial|investment|medicine|medical|healthcare|health|clinical|biomedical|pharmaceutical|legal|accounting|tax)[\\s-]*(focused|specific|specialized|specialised|domain)\\b",
+    "\\bdomain-(specific|specialized|specialised)\\b"
+   ]
+  },
+  "evaluation": {
+   "enabled": true,
+   "maxTokens": 4000,
+   "maxPerRun": 8,
+   "usageWeight": 12,
+   "usageMinRequests": 20,
+   "pinnedModels": [
+    "decision-router:auto",
+    "gemini:gemini-3.8-flash",
+    "gemini:gemini-3.7-flash",
+    "tokenrouter:z-ai/glm-5.3-free",
+    "bai:glm-5.3-flash",
+    "munito:deepseek-ai/deepseek-v4.1-flash-1017"
+   ]
+  }
+ },
+ "usage": {
+  "retentionDays": 7,
+  "timezone": "America/Los_Angeles",
+  "dailyLimits": {
+   "gemini:gemini-3.8-flash": 200,
+   "gemini:gemini-3.7-flash": 200,
+   "gemini:gemini-3.5-flash-lite": 200,
+   "gemini:gemini-3.1-flash-lite": 200
+  }
+ },
+ "cooldownMs": {
+  "rateLimit": 600000,
+  "timeout": 300000,
+  "serverError": 120000,
+  "empty": 300000,
+  "notFound": 3600000,
+  "forbidden": 3600000
+ },
+ "routes": {
+  "free-best": [
+   {
+    "provider": "decision-router",
+    "model": "auto"
+   },
+   {
+    "provider": "munito",
+    "model": "deepseek-ai/deepseek-v4.1-flash-1017"
+   },
+   {
+    "provider": "aihubmix",
+    "model": "coding-glm-5.3-free"
+   },
+   {
+    "provider": "aihubmix",
+    "model": "coding-kimi-k3-free"
+   },
+   {
+    "provider": "aihubmix",
+    "model": "coding-minimax-m3-free"
+   },
+   {
+    "provider": "aihubmix",
+    "model": "xiaomi-mimo-v2.6-pro-free"
+   },
+   {
+    "provider": "river",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash"
+   },
+   {
+    "provider": "mistral",
+    "model": "codestral-2508"
+   },
+   {
+    "provider": "mistral",
+    "model": "codestral-latest"
+   },
+   {
+    "provider": "mistral",
+    "model": "ministral-14b-latest"
+   },
+   {
+    "provider": "mistral",
+    "model": "ministral-8b-latest"
+   },
+   {
+    "provider": "mistral",
+    "model": "ministral-3b-latest"
+   },
+   {
+    "provider": "munito",
+    "model": "zai-org/glm-5.3-flash"
+   },
+   {
+    "provider": "inception",
+    "model": "mercury-3"
+   },
+   {
+    "provider": "pollinations",
+    "model": "openai-fast"
+   },
+   {
+    "provider": "alibabacloud",
+    "model": "qwen-plus-character"
+   },
+   {
+    "provider": "requesty",
+    "model": "google/gemma-4-31b-it"
+   },
+   {
+    "provider": "kilo",
+    "model": "reflection/beam-free"
+   },
+   {
+    "provider": "dahl",
+    "model": "MiniMaxAI/MiniMax-M2.7"
+   },
+   {
+    "provider": "agnes",
+    "model": "agnes-3.0-flash"
+   },
+   {
+    "provider": "alibabacloud",
+    "model": "qwen-flash-character"
+   },
+   {
+    "provider": "bazaarlink",
+    "model": "qwen/qwen3.7-flash:free"
+   },
+   {
+    "provider": "novai",
+    "model": "glm-4.1v-thinking-flash"
+   },
+   {
+    "provider": "agnes",
+    "model": "agnes-2.5-flash"
+   },
+   {
+    "provider": "aionlabs",
+    "model": "aion-labs/aion-3.5-mini"
+   },
+   {
+    "provider": "aionlabs",
+    "model": "aion-labs/aion-rp-llama-3.1-8b"
+   },
+   {
+    "provider": "anyapi",
+    "model": "google/gemini-2.5-flash-lite"
+   },
+   {
+    "provider": "freeai",
+    "model": "mistral"
+   },
+   {
+    "provider": "freeai",
+    "model": "qwen-coder"
+   },
+   {
+    "provider": "freeai",
+    "model": "qwen3-8b"
+   },
+   {
+    "provider": "freeai",
+    "model": "qwen3-coder"
+   },
+   {
+    "provider": "freeai",
+    "model": "qwen7b"
+   },
+   {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   {
+    "provider": "gemini-web2api",
+    "model": "gemini-4-hydrogen"
+   },
+   {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+   },
+   {
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b"
+   },
+   {
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b"
+   },
+   {
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+   },
+   {
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+   },
+   {
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-super-vl:free"
+   },
+   {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+   },
+   {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+   },
+   {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-bolt-e4b"
+   },
+   {
+    "provider": "nvidia",
+    "model": "poolside/laguna-xs-2.1"
+   },
+   {
+    "provider": "nous",
+    "model": "reflection/beam-1.0-501b-a23b"
+   },
+   {
+    "provider": "nous",
+    "model": "upstage/solar-mini4"
+   },
+   {
+    "provider": "kilo",
+    "model": "kilo-auto/free"
+   },
+   {
+    "provider": "munito",
+    "model": "deepseek-ai/deepseek-v4-flash"
+   },
+   {
+    "provider": "cloudflare",
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+   },
+   {
+    "provider": "cloudflare",
+    "model": "@cf/qwen/qwen3.8-27b"
+   },
+   {
+    "provider": "cloudflare",
+    "model": "@cf/openai/gpt-oss-120b"
+   },
+   {
+    "provider": "cloudflare",
+    "model": "@cf/mistral/mistral-7b-instruct-v0.1"
+   },
+   {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   {
+    "provider": "requesty",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+   },
+   {
+    "provider": "llm7",
+    "model": "mistral-Nemo-Instruct-2407"
+   },
+   {
+    "provider": "dahl",
+    "model": "deepseek-ai/DeepSeek-V4-Flash-0731"
+   },
+   {
+    "provider": "cliproxyapi",
+    "model": "gemini-3.8-flash-high"
+   },
+   {
+    "provider": "cliproxyapi",
+    "model": "gemini-3.1-flash-lite"
+   },
+   {
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+   },
+   {
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3.5-super-vl:free"
+   },
+   {
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+   },
+   {
+    "provider": "openrouter",
+    "model": "baidu/ernie-5.5-flash-preview:free"
+   },
+   {
+    "provider": "openrouter",
+    "model": "particle-ai/particle-1:free"
+   }
+  ],
+  "graphify": [
+   {
+    "provider": "cloudflare",
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+   },
+   {
+    "provider": "cliproxyapi",
+    "model": "gemini-3.8-flash-high"
+   },
+   {
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+   },
+   {
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3.5-super-vl:free"
+   },
+   {
+    "provider": "mistral",
+    "model": "ministral-14b-latest"
+   },
+   {
+    "provider": "munito",
+    "model": "zai-org/glm-5.3-flash"
+   }
+  ]
+ }
+}

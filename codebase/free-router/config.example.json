@@ -758,6 +758,40 @@
     "aisingapore/sea-lion-27b"
    ],
    "_note": "2026-12-16: FREE_USER group, 50 req/day. Free models = tier free in /v1/models. Shared daily free pool can be exhausted (free_quota_exhausted) - recheck later."
+  },
+  "xkiro": {
+   "baseUrl": "https://api.xkiro.com/v1",
+   "keyEnv": "XKIRO_API_KEY",
+   "catalog": false,
+   "freeModels": [
+    "qwen/qwen3.8-omni-flash:free",
+    "qwen/qwen3.8-max:free",
+    "qwen/qwen3.8-max-preview:free",
+    "qwen/qwen3.7-max:free",
+    "qwen/qwen3.7-plus:free",
+    "qwen/qwen3.7-flash:free",
+    "qwen/qwen3.6-plus:free",
+    "qwen/qwen3.6-max-preview:free",
+    "qwen/qwen3.6-27b:free",
+    "qwen/qwen3.5-plus:free",
+    "qwen/qwen3.5-omni-plus:free",
+    "qwen/qwen3.6-35b-a3b:free",
+    "qwen/qwen3.5-flash:free",
+    "qwen/qwen3.5-397b-a17b:free",
+    "qwen/qwen3.5-omni-flash:free",
+    "qwen/qwen3-max:free",
+    "qwen/qwen-plus-2025-07-28:free",
+    "qwen/qwen3-coder-plus:free",
+    "qwen/qwen3-vl-plus:free",
+    "qwen/qwen3-omni-flash:free",
+    "meta/muse-ember-1.1:free",
+    "stealth/glyph-cluster:free",
+    "stealth/iceman:free",
+    "reflection/beam-contributor:free",
+    "recursive/flint-v1.1:free",
+    "subquadratic/subq-savant-1.4:free"
+   ],
+   "_note": "2026-12-16: Free plan, 500K tokens/day, no card. Only :free-suffix models work on the free plan; -free suffix models require a subscription (verified live)."
   }
  },
  "discovery": {
@@ -1083,6 +1117,14 @@
    {
     "provider": "kiosapi",
     "model": "zai/glm-4.7-flash"
+   },
+   {
+    "provider": "xkiro",
+    "model": "qwen/qwen3.8-max:free"
+   },
+   {
+    "provider": "xkiro",
+    "model": "stealth/iceman:free"
    }
   ],
   "graphify": [

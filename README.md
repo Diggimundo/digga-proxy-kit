@@ -47,7 +47,7 @@ tasks skip the classifiers.
 Pinning a model: `model: "group:<canonical-id>"` — the router walks every
 provider in the group until one succeeds.
 
-Scale of the original on 2026-12-01: 307 models, 190 groups, 50 providers,
+Scale of the original on 2026-12-16: 313 models, 200 groups, 52 providers,
 almost all of it free tiers. Your scale will grow on its own as you wire in
 providers; start small.
 
@@ -187,6 +187,6 @@ The task is closed when all of these hold at once:
 
 ---
 
-Origin: Digga's stack (free-router + decision-router), snapshot 2026-12-01 —
-307 models / 190 groups / 50 providers. Everything in the package is for
+Origin: Digga's stack (free-router + decision-router), snapshot 2026-12-16 —
+313 models / 200 groups / 52 providers. Everything in the package is for
 building your own: the code is shared, the keys and accounts are each your own.

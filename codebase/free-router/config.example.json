@@ -729,6 +729,35 @@
     "qwen-qwen2-5-1-5b-instruct"
    ],
    "_note": "2026-11-23: phone verified with a personal mobile (one-time OK), key digga-free-router. Serverless FREE only until 2026-12-15 - recheck pricing after that date, models may go paid. TASK-883."
+  },
+  "kenari": {
+   "baseUrl": "https://kenari.id/v1",
+   "keyEnv": "KENARI_API_KEY",
+   "catalog": false,
+   "freeModels": [
+    "beam-1-0-contributor:free",
+    "glm-4-6v-flash:free",
+    "glm-4-7-flash:free",
+    "laguna-xs-2-1:free",
+    "lfm-3-1-7b:free",
+    "nemotron-3-5-lightning:free",
+    "nemotron-3-5-super-vl:free",
+    "nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "nemotron-3-ultra-550b-a55b:free",
+    "solar-mini-4-5:free"
+   ],
+   "_note": "2026-12-16: free models = :free suffix at Rp0, works at zero balance. Starter limits 50 req/day, 5 RPM - rare backup seat only."
+  },
+  "kiosapi": {
+   "baseUrl": "https://api.kiosapi.id/v1",
+   "keyEnv": "KIOSAPI_API_KEY",
+   "catalog": false,
+   "freeModels": [
+    "zai/glm-4.7-flash",
+    "google/gemma-4-26b",
+    "aisingapore/sea-lion-27b"
+   ],
+   "_note": "2026-12-16: FREE_USER group, 50 req/day. Free models = tier free in /v1/models. Shared daily free pool can be exhausted (free_quota_exhausted) - recheck later."
   }
  },
  "discovery": {
@@ -1042,6 +1071,18 @@
    {
     "provider": "openrouter",
     "model": "particle-ai/particle-1:free"
+   },
+   {
+    "provider": "kenari",
+    "model": "nemotron-3-ultra-550b-a55b:free"
+   },
+   {
+    "provider": "kenari",
+    "model": "glm-4-7-flash:free"
+   },
+   {
+    "provider": "kiosapi",
+    "model": "zai/glm-4.7-flash"
    }
   ],
   "graphify": [

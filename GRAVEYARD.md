@@ -33,7 +33,15 @@ Statuses: **dead** — the service or its free tier is gone / API down at last c
 | GonkaGate | Broker for the Gonka decentralised network | Account registered and email-verified (2026-11-22), one-time $10 credit, no recurring free tier. API has been down since: `GET api.gonkagate.com/v1/models` returned HTTP 503 at the last check | 2026-12-01 | dead |
 | Novita Apodex | One-model launch promo on Novita AI | A one-time launch promotion for a single model; the promo was later removed from Novita's pricing entirely. Nothing left to register | 2026-12-01 | dead |
 | FreeInference | Community free inference (freeinference.org) | Registered 2026-12-01 — but every non-Harvard account waits for **manual admin approval**; no API key can be created until the approval email arrives. Finish script is ready on our side | 2026-12-01 | waiting |
+| Pendra | Sovereign AI platform (pendra.ai) | No free hosted models exist: Free is one self-hosted worker on your own hardware (personal use only); hosted access starts at GBP 99/mo Pro plus GPU money. Aggregator llmmodels.org recorded its flat-rate pricing as bash and invented a free models list | 2026-12-16 | archived |
+| Y-API | LLM API gateway (y-api.com) | New registrations disabled by the site administrator (signup form says so); no Google OAuth either | 2026-12-16 | archived |
+| InferRoute | Free LLM gateway | Service dead: app returns HTTP 503, root domain 522 (origin down) | 2026-12-16 | dead |
+| CodeRouter | Coding-models gateway (coderouter.io) | The TokenWatt promo that made it free expired 2026-12-06 | 2026-12-16 | archived |
+| EXAONE | LG AI Research model portal | Terms allow non-commercial use only, and keys live 30 days (monthly re-issue) for a single model - not worth wiring into a router that serves work tasks | 2026-12-16 | archived |
+| OpenAI Free tier | OpenAI API free tier | Was wired and removed the same day by owner order: the free tier was a 00/mo spend ceiling, not free money (429 credit_balance_exhausted) | 2026-12-16 | archived |
+| AMD Radeon Cloud | AMD GPU cloud | Registration wall: phone + slider CAPTCHA; parked by owner decision | 2026-12-16 | archived |
+| Perch | perch.ai | Domain is parked / for sale; the candidate rested on a single weak source | 2026-12-16 | dead |
+| OpenCode Zen | OpenCode free models | Free tier works only inside the OpenCode client, not via an external API key - unusable as a router provider | 2026-12-16 | archived |
 
-Counts: 21 entries — dead 4 (Onomeo, Cerebras, GonkaGate, Novita Apodex), archived 16, waiting 1 (FreeInference).
-
+Counts: 30 entries — dead 6 (Onomeo, Cerebras, GonkaGate, Novita Apodex, InferRoute, Perch), archived 23, waiting 1 (FreeInference).
 Source of record on our side: `~/free-router/dead-providers.json` (the hunt's do-not-re-research list) plus the dated hunt reports.

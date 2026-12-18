@@ -39,15 +39,16 @@ and live success statistics for every "seat" (provider × model). Candidates
 are sorted by card + statistics + speed tier, direct providers before
 aggregators, at most 8 attempts. Seat failure: 1 fail → 15 minutes of
 cooldown, 5 in a row → banned until an audit re-checks it; a success clears
-everything. Classifiers: first Clef (`@cf/cloudflare/clef-flash`, Cloudflare
-Workers AI, free); if it errors — Jev (OpenRouter Decisions API); an answer
-is accepted at confidence ≥ 0.6, otherwise a regex profile decides; trivial
-tasks skip the classifiers.
+everything. Classifiers: first Gemini Decision 2 (Google AI Studio Decisions API,
+free tier); if it errors — Clef (`@cf/cloudflare/clef-flash`, Cloudflare
+Workers AI, free); if that errors too — Jev (OpenRouter Decisions API); an
+answer is accepted at confidence ≥ 0.6, otherwise a regex profile decides;
+trivial tasks skip the classifiers.
 
 Pinning a model: `model: "group:<canonical-id>"` — the router walks every
 provider in the group until one succeeds.
 
-Scale of the original on 2026-12-16: 333 models, 223 groups, 54 providers,
+Scale of the original on 2026-12-18: 347 models, 227 groups, 54 providers,
 almost all of it free tiers. Your scale will grow on its own as you wire in
 providers; start small.
 
@@ -89,6 +90,7 @@ accounts; the keys are his only. The order is by priority:
 - **NVIDIA NIM** (integrate.api.nvidia.com) — 16 models, including Kimi K3 and Nemotron;
 - **Groq** — fast inference, gpt-oss and Qwen;
 - **Cloudflare Workers AI** — 10K neurons/day free; also provides Clef for the classifier;
+- **Google AI Studio** — free tier; provides Gemini Decision 2, the first classifier stage;
 - **LLM7** — free: 100K tokens/day, 250 req/hour;
 - **Inferbase** — free plan 5000 req/month, 60 rpm;
 - **SambaNova** — free tier without a card, per-model daily limits;
@@ -187,6 +189,6 @@ The task is closed when all of these hold at once:
 
 ---
 
-Origin: Digga's stack (free-router + decision-router), snapshot 2026-12-16 —
-333 models / 223 groups / 54 providers. Everything in the package is for
+Origin: Digga's stack (free-router + decision-router), snapshot 2026-12-18 —
+347 models / 227 groups / 54 providers. Everything in the package is for
 building your own: the code is shared, the keys and accounts are each your own.

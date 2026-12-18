@@ -42,6 +42,8 @@ Statuses: **dead** — the service or its free tier is gone / API down at last c
 | AMD Radeon Cloud | AMD GPU cloud | Registration wall: phone + slider CAPTCHA; parked by owner decision | 2026-12-16 | archived |
 | Perch | perch.ai | Domain is parked / for sale; the candidate rested on a single weak source | 2026-12-16 | dead |
 | OpenCode Zen | OpenCode free models | Free tier works only inside the OpenCode client, not via an external API key - unusable as a router provider | 2026-12-16 | archived |
+| OrcaRouter | LLM API gateway (orcarouter.ai) | Card/deposit required, no free tier usable under the no-card rule | 2026-12-17 | archived |
+| TokenRa | API gateway (tokenra.io) | No free tier and no signup credit - paid entry only | 2026-12-17 | archived |
 
-Counts: 30 entries — dead 6 (Onomeo, Cerebras, GonkaGate, Novita Apodex, InferRoute, Perch), archived 23, waiting 1 (FreeInference).
+Counts: 32 entries — dead 6 (Onomeo, Cerebras, GonkaGate, Novita Apodex, InferRoute, Perch), archived 25, waiting 1 (FreeInference).
 Source of record on our side: `~/free-router/dead-providers.json` (the hunt's do-not-re-research list) plus the dated hunt reports.

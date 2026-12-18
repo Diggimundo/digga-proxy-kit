@@ -7,9 +7,10 @@ models.
 
 Pipeline per request (2026-11-18 redesign, Claude; Koro approved):
   1. PROFILE: a local regex profile (trivial / standard / hard; min ctx from
-     input length), then Clef classifies the need (extraction / summarize /
-     coding / reasoning / chat). Jev on OpenRouter asks the same question
-     only when Clef errors. A classifier answer is used at confidence >=
+     input length), then Gemini Decision 2 classifies the need (extraction /
+     summarize / coding / reasoning / chat). Clef asks the same question
+     only when Decision 2 errors, Jev on OpenRouter only when Clef errors
+     too. A classifier answer is used at confidence >=
      need_min_conf (0.6); otherwise the regex profile stands. Trivial tasks
      skip the classifiers.
      (Measured: Clef cannot pick one of 8 similar model cards — flat
@@ -44,6 +45,8 @@ Endpoints:
   GET  /debug/candidates      live candidate list (runs liveness checks)
 
 Config: ~/.config/digga/decision-router.json (defaults below).
+Decision 2 keys: GEMINI_API_KEY rotation in ~/free-router/.env (segments
+used one at a time; free tier).
 Jev decision keys: ~/.config/digga/jev.env (mode 600).
 Clef credentials: ~/.config/digga/cloudflare-workers-ai.env (mode 600).
 Per-model stats: ~/free-router/decision-router-stats.json.
@@ -1091,8 +1094,9 @@ def build_live_candidates(provider_names=None, timeout_s=None):
 # and was right where the regex profile called 10 of 12 extraction and
 # digest tasks "coding". So the deciders now classify the task; the model
 # is chosen deterministically from benchmark cards + live stats.
-# Order: Clef (free) -> Jev on OpenRouter (paid, only when Clef errors) ->
-# regex profile. A classifier answer is used at >= need_min_conf.
+# Order: Decision 2 (AI Studio free tier) -> Clef (free) -> Jev on
+# OpenRouter (paid, only when both error) -> regex profile. A classifier
+# answer is used at >= need_min_conf.
 
 NEEDS = {
     "extraction": "Pull structured facts, entities or JSON out of given text",
@@ -1144,6 +1148,74 @@ def _parse_need(ans):
     return need, conf, probs
 
 
+# ---------------------------------------------------------------- decision 2
+
+# Gemini Decision 2 (Google AI Studio Decisions API, free tier) is the
+# FIRST classifier stage (added 2026-12-18). Keys: the GEMINI_API_KEY
+# rotation in ~/free-router/.env -- comma-separated segments, each a
+# standalone AI Studio key; the whole string is NOT a valid key (401
+# ACCESS_TOKEN_TYPE_UNSUPPORTED), so segments go one at a time,
+# round-robin.
+D2_URL = "https://generativelanguage.googleapis.com/v1beta/decisions"
+D2_MODEL = "gemini-decision-2"
+_d2_rr = [0]  # round-robin cursor over key segments
+
+
+class D2Error(Exception):
+    pass
+
+
+def _d2_keys():
+    raw = (_FR_SECRETS.get("GEMINI_API_KEY") or "").strip()
+    return [seg.strip() for seg in raw.split(",") if seg.strip()]
+
+
+def _d2_classify(task_text):
+    """Same need question on Gemini Decision 2 (direct AI Studio REST).
+    Google form: shared `input` + per-question instructions/criteria as
+    plain strings; the answer carries choice/probabilities/confidence
+    (confidence = top probability), which _parse_need already understands."""
+    keys = _d2_keys()
+    if not keys:
+        raise D2Error("no GEMINI_API_KEY segments")
+    payload = {"model": D2_MODEL,
+               "input": task_text[:CFG["task_chars"]],
+               "questions": {"need": {
+                   "type": "choice",
+                   "instructions": NEED_QUESTION,
+                   "criteria": dict(NEEDS)}}}
+    last = None
+    start = _d2_rr[0] % len(keys)
+    for i in range(len(keys)):
+        key = keys[(start + i) % len(keys)]
+        req = urllib.request.Request(
+            D2_URL,
+            data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+            headers={"x-goog-api-key": key,
+                     "Content-Type": "application/json"},
+            method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", "replace")[:200]
+            last = D2Error("d2 HTTP %s: %s" % (exc.code, detail))
+            continue
+        except Exception as exc:  # noqa: BLE001
+            last = D2Error("d2 request failed: %s" % exc)
+            continue
+        _d2_rr[0] = (start + i + 1) % len(keys)
+        try:
+            ans = data["answers"]["need"]
+        except (KeyError, TypeError):
+            raise D2Error("d2 unexpected response shape")
+        need, conf, probs = _parse_need(ans)
+        if not need:
+            raise D2Error("d2 returned no need")
+        return need, conf, probs
+    raise last or D2Error("d2 all keys failed")
+
+
 def _clef_classify(task_text):
     token, acct = _clef_creds()
     if not token or not acct:
@@ -1188,7 +1260,7 @@ class JevError(Exception):
 
 def _jev_classify(task_text):
     """Same question on the Jev decision model (OpenRouter decisions API,
-    paid). Used only when Clef errors."""
+    paid). Used only when Decision 2 and Clef both error."""
     if not OR_KEY:
         raise JevError("no OpenRouter key")
     payload = {"model": OR_JEV_MODEL,
@@ -1218,24 +1290,30 @@ def _jev_classify(task_text):
 
 
 def classify(task_text, profile):
-    """Refine the regex profile's need with Clef, then Jev on Clef error.
-    Returns (profile, info). Trivial tasks are not sent anywhere."""
+    """Refine the regex profile's need with Decision 2, then Clef on D2
+    error, then Jev on Clef error. Returns (profile, info). Trivial tasks
+    are not sent anywhere."""
     info = {"profile_source": "regex", "regex_need": profile["need"]}
     if profile["difficulty"] == "trivial":
         return profile, info
     need = conf = None
     probs = {}
     try:
-        need, conf, probs = _clef_classify(task_text)
-        info["classifier"] = "clef"
-    except ClefError as exc:
-        info["clef_error"] = str(exc)[:200]
+        need, conf, probs = _d2_classify(task_text)
+        info["classifier"] = "d2"
+    except D2Error as exc:
+        info["d2_error"] = str(exc)[:200]
         try:
-            need, conf, probs = _jev_classify(task_text)
-            info["classifier"] = "jev"
-            info["paid_fallback"] = True
-        except JevError as exc2:
-            info["jev_error"] = str(exc2)[:200]
+            need, conf, probs = _clef_classify(task_text)
+            info["classifier"] = "clef"
+        except ClefError as exc1:
+            info["clef_error"] = str(exc1)[:200]
+            try:
+                need, conf, probs = _jev_classify(task_text)
+                info["classifier"] = "jev"
+                info["paid_fallback"] = True
+            except JevError as exc2:
+                info["jev_error"] = str(exc2)[:200]
     if need:
         info["need_confidence"] = round(conf, 4)
         info["need_probs"] = {k: round(v, 3) for k, v in sorted(

@@ -1,6 +1,6 @@
 # Digga proxy codebase
 
-- `decision-router.py` — the decision-router: task classification (Clef → Jev),
+- `decision-router.py` — the decision-router: task classification (Decision 2 → Clef → Jev),
   canonical-group selection by cards and live statistics, fallback and bans.
 - `decision-router.config.example.json` — its config (port 8799, confidence threshold).
 - `free-router/` — free-router (Node): the single OpenAI-compatible entry point 8787,
